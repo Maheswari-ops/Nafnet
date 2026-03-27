@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAFNet Image Restoration</title>
+    <meta name="description" content="State-of-the-art Image Denoising and Deblurring with NAFNet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effect"></div>
+    <div class="background-effect effect-2"></div>
+    
+    <main class="container glass-panel">
+        <header>
+            <h1 class="gradient-text">NAFNet</h1>
+            <p class="subtitle">Next-Level Image Restoration</p>
+        </header>
+
+        <section class="upload-section">
+            <div class="task-selector">
+                <label class="radio-label">
+                    <input type="radio" name="task" id="task-deblur" value="deblur" checked>
+                    <span class="custom-radio">Standard Deblur</span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="task" id="task-deblur-ultra" value="deblur_ultra">
+                    <span class="custom-radio">Ultra Deblur (Best)</span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="task" id="task-deblur-agg" value="deblur_aggressive">
+                    <span class="custom-radio">Aggressive Deblur</span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="task" id="task-denoise" value="denoise">
+                    <span class="custom-radio">Denoise</span>
+                </label>
+            </div>
+
+            <div class="upload-area" id="drop-zone">
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <div class="upload-content">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <h3>Drag & Drop or <span class="highlight">Browse</span></h3>
+                    <p>Supports PNG, JPG, JPEG</p>
+                </div>
+            </div>
+
+            <div class="preview-container hidden" id="preview-container">
+                <div class="image-wrapper">
+                    <h4>Original</h4>
+                    <img id="image-preview" src="" alt="Original Image">
+                </div>
+            </div>
+
+            <button id="process-btn" class="primary-btn" disabled>
+                <span class="btn-text">Enhance Image</span>
+                <span class="loader hidden"></span>
+            </button>
+        </section>
+
+        <section class="result-section hidden" id="result-section">
+            <h3 class="result-title">Restored <span class="gradient-text">Result</span></h3>
+            <div class="result-container">
+                <div class="image-wrapper">
+                    <img id="result-image" src="" alt="Restored Image">
+                </div>
+                <div class="actions">
+                    <a id="download-btn" class="secondary-btn" download="restored_image.png">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Powered by Simple Baselines for Image Restoration (NAFNet)</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
